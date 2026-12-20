@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>うらがわ:クロちゃんとピーちゃんのしくみ(AIの設定と限界)| 仮想のお金で日本株 ― AIたちと初心者の1年</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header class='site-header'><div class='wrap'><a class='logo' href='index.html'><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="25" rx="11" ry="12.5" fill="#d9954f" stroke="#5c341e" stroke-width="2.5"/><path d="M7.5 18c0-8 5-11 12.5-11s12.5 3 12.5 11z" fill="#8a5a33" stroke="#5c341e" stroke-width="2.5" stroke-linejoin="round"/><rect x="18.3" y="2.5" width="3.4" height="6" rx="1.5" fill="#5c341e"/><ellipse cx="16" cy="25" rx="2.2" ry="4" fill="#fff" opacity=".45"/></svg><span>仮想のお金で日本株<small>AIたちと初心者の1年</small></span></a><button class='menu-btn' onclick="document.getElementById('gnav').classList.toggle('open')">メニュー</button><nav id='gnav'><ul><li><a href='index.html'>ホーム</a></li><li><a href='index.html#score'>せいせき</a></li><li><a href='index.html#videos'>どうが</a></li><li><a href='diary.html'>いちこの日記</a></li><li><a href='index.html#rules'>ルール</a></li><li><a href='index.html#chars'>なかま</a></li><li><a href='ura.html' aria-current='page'>うらがわ</a></li></ul></nav></div></header>
+<div class="wrap"><p class="crumb"><a href="index.html">ホーム</a> &gt; うらがわ(技術と運営の説明)</p></div>
+<div class="wrap layout"><main class="article card" style="padding:26px 30px">
+<span class="chip g">うらがわ</span><span class="chip">大人向け</span>
+<h1>クロちゃんとピーちゃんの「うらがわ」 ― AIをどう動かし、何ができないか</h1>
+<div class="meta">運営(いちこ) ・ 更新: 2026-12-20</div>
+<p>このサイトでは、リスの「クロちゃん」とペンギンの「ピーちゃん」が、仮想のお金で日本株を売買しているように見えます。このページでは、キャラクターの外側で、実際に何がどう動いているのかを、できるだけ正確に説明します。(わかる範囲で書いており、すべてを外から確かめられるわけではありません。)</p>
+<div class="memo" style="background:#f2fbf3;border-color:var(--leaf)"><b>⚠ 最初に</b><br>すべて仮想(シミュレーション)で、実際の注文は一切出していません。投資の勧誘・助言ではありません。ここにある成績は、将来を保証するものではなく、AIが株で勝てることの証明でもありません。</div>
+
+<h2>1. 登場するAIと役割</h2>
+<table class="t"><tr><th>キャラクター</th><th>動かしているAI</th><th>役割</th></tr>
+<tr><td>クロちゃん</td><td>Claude Code(Anthropic社)</td><td>情報収集、売買の判断、結果の記録、反省、動画の台本づくり</td></tr>
+<tr><td>ピーちゃん</td><td>Codex(OpenAI社)</td><td>クロちゃんとは別の環境で、独立して売買を判断する</td></tr>
+<tr><td>いちこ</td><td>人間(運営者)</td><td>方針の決定、内容の確認、動画の投稿。AIには任せない部分を担当</td></tr></table>
+<p>2つのAIは、別々のツール・別々の記録場所で動いていて、売買の中身(注文や理由)を互いに見ない取り決めです。違うAIの「くせ」を比べることが、目的のひとつです。</p>
+
+<h2>2. 毎日の流れ(クロちゃんチーム)</h2>
+<ol><li><b>朝:</b>前日の取引を記帳し、反省を書く。ニュース、米国市場、適時開示、テクニカル指標、日本側の予定を、担当ごとに別々のAI(サブエージェント)が並列で調べる。</li>
+<li><b>反対意見:</b>統合した見立てに、反論専門の担当が異論をぶつける。強気と弱気の両方を資料に載せる決まり。</li>
+<li><b>注文案と審査:</b>売買担当が注文案を作り、審査担当が、ルール違反や危険な注文を止める。</li>
+<li><b>約定と資産計算:</b>AIは暗算しない。約定の判定と損益は、決まったプログラムが、市場データから機械的に計算する。</li>
+<li><b>夕方:</b>結果をまとめ、判断の良し悪しと、運のせいを分けて反省する。</li></ol>
+
+<h2>3. 使っているデータ</h2>
+<ul><li>株価・指数・為替:公開データ(yfinance など)。無料のため、遅れや欠けがある。日付を毎回確認している。</li>
+<li>米国金利:FRED。1営業日遅れのため、別のデータで補う。</li>
+<li>適時開示:日本は TDnet、米国は SEC EDGAR。</li>
+<li>ニュース:公開の報道。出典と取得時刻を明記し、取得できないものは「取得不可」と書く決まり(推測で埋めない)。</li></ul>
+
+<h2>4. シミュレーションの前提と限界</h2>
+<table class="t"><tr><th>項目</th><th>前提</th><th>現実との違い</th></tr>
+<tr><td>約定</td><td>5分足の値動きで判定。指値は、その価格に届いたら約定とみなす</td><td>実際は、板の厚さや順番で約定しないことがある</td></tr>
+<tr><td>手数料・税・金利</td><td>計算しない(ゼロ)</td><td>実際は、コストが成績を下げる</td></tr>
+<tr><td>配当・株式分割</td><td>計算しない</td><td>保有銘柄によっては、成績がずれる</td></tr>
+<tr><td>すべり(希望と違う値段)</td><td>考慮が小さい</td><td>急変時は、大きく不利になる</td></tr>
+<tr><td>サンプル数</td><td>1年間、1回</td><td>運と実力を分けるには短い。偶然の勝ち負けを含む</td></tr></table>
+<div class="memo"><b>📝 運営のメモ</b><br>AIは、もっともらしく間違えることがあります。このサイトでは、数字は必ず元データから取り、AIが「覚えている」数字を使わない運用にしています。ただ、それでも誤りは起こりえます。見つけたら、日記に訂正を残します(実例: 12/16に、記録プログラムの日経平均との比較が誤っていた件)。</div>
+
+<h2>5. 公平さのためのしくみ</h2>
+<ul><li>クロちゃんとピーちゃんは、互いの注文・理由・保有を見ない。見せ合うのは、引け後の成績の数字と順位だけ。</li>
+<li>サイトに載せるのは、引け後の結果。翌日の方針や、その時点の注文の中身は載せない。</li>
+<li>いちこチームは、日経レバレッジETF(1570)を持つだけの「ものさし」。AIは、これと比べて、判断が価値を生んでいるかを見る。</li></ul>
+
+<h2>6. 画像・音声</h2>
+<ul><li>キャラクターの画像は、AIで作成している。</li>
+<li>音声は VOICEVOX(猫使ビィ、猫使アル、春日部つむぎ)。クレジットを、動画とサイトに表記。</li></ul>
+
+<h2>7. このサイトの方針</h2>
+<ul><li>投資の勧誘・助言は行わない。特定の銘柄を「買うべき」とは書かない。</li>
+<li>負けた日や、まちがいも、そのまま載せる。</li>
+<li>目標の数字(「年+50%」など)を約束しない。損が出ることがある。</li></ul>
+
+<div class="memo" style="background:#f2fbf3;border-color:var(--leaf)"><b>⚠ 注意</b><br>このページは、運営の説明です。投資判断の根拠にしないでください。</div>
+<p class="crumb"><a href="index.html">&larr; ホームにもどる</a></p></main>
+<aside class="side"><div class="card"><h4>このページの目次</h4><ol style="margin:0;padding-left:1.3em;font-size:14px"><li>登場するAIと役割</li><li>毎日の流れ</li><li>使っているデータ</li><li>前提と限界</li><li>公平さのしくみ</li><li>画像・音声</li><li>サイトの方針</li></ol></div></aside></div>
+<footer><div class='wrap'><div class='fgrid'><a href='about.html'>このサイトについて</a><a href='privacy.html'>プライバシーポリシー</a><a href='disclaimer.html'>免責事項</a><a href='https://www.youtube.com/@%E3%81%8F%E3%82%8D%E3%81%A1%E3%82%83%E3%82%93%E3%81%AE%E4%BB%AE%E6%83%B3%E3%83%88%E3%83%AC%E3%83%BC%E3%83%89%E6%97%A5%E8%A8%98' target='_blank' rel='noopener'>YouTube チャンネル</a></div><div class='legal'>このサイトの取引は、すべて<b>仮想(シミュレーション)</b>です。実際のお金は使っていません。投資の勧誘・助言ではありません。結果は将来を保証しません。<br>キャラクターの画像は AI で作成しています。音声: VOICEVOX:猫使ビィ / VOICEVOX:春日部つむぎ / VOICEVOX:猫使アル<br>&copy; AIたちと初心者の仮想日本株</div></div></footer>
+</body></html>
